@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  --ink: #122a35;
+  --muted: #435b65;
+  --accent: #00634f;
+  --line: #c9dce0;
+  --paper: #fff;
+  --background: #eff7f8;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .14em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 2rem, 54rem); margin-inline: auto; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-inner {
+  min-height: 4.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding-block: .75rem;
+}
+.brand { color: var(--ink); font-size: 1.25rem; font-weight: 750; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+nav a[aria-current="page"] { font-weight: 700; }
+.document {
+  margin-block: 2rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.eyebrow, .meta { color: var(--muted); }
+.eyebrow { font-weight: 700; margin-bottom: .15rem; }
+.meta { margin-top: .5rem; }
+h1, h2 { line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 0; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); margin: 1.8rem 0 .6rem; }
+p { margin: .6rem 0; }
+li { margin-block: .55rem; }
+.notice, .unresolved {
+  background: #fff4d8;
+  color: #594000;
+}
+.notice { border-left: 4px solid #916600; padding: .8rem 1rem; margin-block: 1.25rem; }
+.unresolved { padding: .08rem .15rem; }
+.action {
+  display: inline-block;
+  padding: .7rem 1rem;
+  border-radius: .65rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+footer { color: var(--muted); padding-block: .25rem 2rem; }
+.skip { position: absolute; left: -10000px; }
+.skip:focus { position: static; display: block; padding: .5rem; }
+@media (max-width: 34rem) {
+  .document { margin-block: 1rem; border-radius: .8rem; }
+}
